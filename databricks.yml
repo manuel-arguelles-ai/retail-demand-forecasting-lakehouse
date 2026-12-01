@@ -1,0 +1,397 @@
+# Databricks Asset Bundle: el pipeline como código, en dos niveles.
+#   - Un job hijo por etapa (ingesta inicial, ingesta incremental, calidad, perfilamiento, modelado, jerarquía, régimen y MLOps, validación):
+#     cada uno se puede programar, reintentar y dar permisos por separado.
+#   - Un job padre (tsdemand-orchestrator) que los encadena con tareas «Run Job».
+#
+#   databricks bundle validate -t dev
+#   databricks bundle deploy   -t dev
+#   databricks bundle run      -t dev ts_orchestrator            # corre todo, de principio a fin
+#   databricks bundle run      -t dev ts_modelado                # o solo una etapa
+#
+# TODO valor configurable entra como variable (abajo) o vive en config/parametros.yaml; `params` sobrescribe claves de ese archivo
+# (formato `seccion.clave=valor;seccion.clave=valor`), por ejemplo  --var params="backtest.n_origenes=8".
+bundle:
+  name: tsdemand-lakehouse
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog donde el pipeline lee y escribe
+    default: tsdemand
+  managed_location:
+    description: abfss:// del catálogo (vacío = almacenamiento por defecto del metastore)
+    default: ""
+  landing_url:
+    description: abfss:// del landing; si se informa, el Volume es externo y ADF escribe ahí
+    default: ""
+  alert_email:
+    description: A quién avisa Databricks cuando el orquestador falla (cada despliegue informa el suyo)
+    default: alertas@example.com
+  params:
+    description: "Sobrescrituras de config/parametros.yaml: seccion.clave=valor;seccion.clave=valor"
+    default: ""
+
+# Lo que NO sube al workspace: los datos viajan por ADF → ADLS (no por el bundle) y la verdad completa solo se usa en las pruebas offline.
+sync:
+  exclude:
+    - data/
+    - cache/
+    - .venv/
+    - qa/ventas_verdad.csv.gz
+    - docs/
+    - tests/
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: tsdemand_dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+resources:
+  jobs:
+    ts_ingesta_inicial:
+      name: tsdemand-01-ingesta-inicial
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      tasks:
+        - task_key: t00_setup
+          notebook_task:
+            notebook_path: ./notebooks/00_setup_catalog.py
+        - task_key: t01_stores
+          depends_on:
+            - task_key: t00_setup
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_load.py
+            base_parameters:
+              source: stores
+              load_mode: initial
+        - task_key: t01_products
+          depends_on:
+            - task_key: t01_stores
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_load.py
+            base_parameters:
+              source: products
+              load_mode: initial
+        - task_key: t01_holidays
+          depends_on:
+            - task_key: t01_products
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_load.py
+            base_parameters:
+              source: holidays
+              load_mode: initial
+        - task_key: t01_sales
+          depends_on:
+            - task_key: t01_holidays
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_load.py
+            base_parameters:
+              source: sales
+              load_mode: initial
+        - task_key: t02_referencia
+          depends_on:
+            - task_key: t01_sales
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_referencia.py
+        - task_key: t03_ventas
+          depends_on:
+            - task_key: t02_referencia
+          notebook_task:
+            notebook_path: ./notebooks/03_silver_sales.py
+            base_parameters:
+              load_mode: initial
+        - task_key: t04_gold
+          depends_on:
+            - task_key: t03_ventas
+          notebook_task:
+            notebook_path: ./notebooks/04_gold_demanda.py
+
+    ts_ingesta_incremental:
+      name: tsdemand-02-ingesta-incremental
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      tasks:
+        - task_key: t01_sales
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_load.py
+            base_parameters:
+              source: sales
+              load_mode: incremental
+        - task_key: t03_ventas
+          depends_on:
+            - task_key: t01_sales
+          notebook_task:
+            notebook_path: ./notebooks/03_silver_sales.py
+            base_parameters:
+              load_mode: incremental
+        - task_key: t03_ventas_repeticion
+          depends_on:
+            - task_key: t03_ventas
+          notebook_task:
+            notebook_path: ./notebooks/03_silver_sales.py
+            base_parameters:
+              load_mode: incremental
+        - task_key: t04_gold
+          depends_on:
+            - task_key: t03_ventas_repeticion
+          notebook_task:
+            notebook_path: ./notebooks/04_gold_demanda.py
+
+    ts_calidad:
+      name: tsdemand-03-calidad
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+        - name: fase
+          default: tras_initial
+      tasks:
+        - task_key: t11_calidad
+          notebook_task:
+            notebook_path: ./notebooks/11_calidad.py
+            base_parameters:
+              fase: "{{job.parameters.fase}}"
+
+    ts_perfilamiento:
+      name: tsdemand-04-perfilamiento
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      environments:
+        - environment_key: ts
+          spec:
+            environment_version: "4"
+            dependencies:
+              - lightgbm==4.7.0
+              - statsforecast==2.1.1
+              - statsmodels==0.15.0
+              - prophet==1.5.0
+      tasks:
+        - task_key: t05_perfilamiento
+          notebook_task:
+            notebook_path: ./notebooks/05_perfilamiento.py
+          environment_key: ts
+
+    ts_modelado:
+      name: tsdemand-05-modelado-probabilistico
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      environments:
+        - environment_key: ts
+          spec:
+            environment_version: "4"
+            dependencies:
+              - lightgbm==4.7.0
+              - statsforecast==2.1.1
+              - statsmodels==0.15.0
+              - prophet==1.5.0
+      tasks:
+        - task_key: t06_backtest
+          notebook_task:
+            notebook_path: ./notebooks/06_modelado_backtest.py
+          environment_key: ts
+        - task_key: t07_probabilistico
+          depends_on:
+            - task_key: t06_backtest
+          notebook_task:
+            notebook_path: ./notebooks/07_probabilistico.py
+          environment_key: ts
+
+    ts_jerarquia:
+      name: tsdemand-06-jerarquia
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      environments:
+        - environment_key: ts
+          spec:
+            environment_version: "4"
+            dependencies:
+              - lightgbm==4.7.0
+              - statsforecast==2.1.1
+              - statsmodels==0.15.0
+              - prophet==1.5.0
+      tasks:
+        - task_key: t08_jerarquia
+          notebook_task:
+            notebook_path: ./notebooks/08_jerarquia.py
+          environment_key: ts
+
+    ts_regimen_mlops:
+      name: tsdemand-07-regimen-mlops
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+      environments:
+        - environment_key: ts
+          spec:
+            environment_version: "4"
+            dependencies:
+              - lightgbm==4.7.0
+              - statsforecast==2.1.1
+              - statsmodels==0.15.0
+              - prophet==1.5.0
+      tasks:
+        - task_key: t09_anomalias_regimen
+          notebook_task:
+            notebook_path: ./notebooks/09_anomalias_regimen.py
+          environment_key: ts
+        - task_key: t10_mlops
+          depends_on:
+            - task_key: t09_anomalias_regimen
+          notebook_task:
+            notebook_path: ./notebooks/10_mlops.py
+          environment_key: ts
+
+    ts_validacion:
+      name: tsdemand-08-validacion
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: managed_location
+          default: ${var.managed_location}
+        - name: landing_url
+          default: ${var.landing_url}
+        - name: params
+          default: ${var.params}
+        - name: fase
+          default: tras_initial
+      environments:
+        - environment_key: ts
+          spec:
+            environment_version: "4"
+            dependencies:
+              - lightgbm==4.7.0
+              - statsforecast==2.1.1
+              - statsmodels==0.15.0
+              - prophet==1.5.0
+      tasks:
+        - task_key: t98_validacion
+          notebook_task:
+            notebook_path: ./notebooks/98_validacion.py
+            base_parameters:
+              fase: "{{job.parameters.fase}}"
+          environment_key: ts
+
+    ts_orchestrator:
+      name: tsdemand-orchestrator
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+      tasks:
+        - task_key: e1_ingesta_inicial
+          run_job_task:
+            job_id: ${resources.jobs.ts_ingesta_inicial.id}
+        - task_key: e2_calidad_inicial
+          depends_on:
+            - task_key: e1_ingesta_inicial
+          run_job_task:
+            job_id: ${resources.jobs.ts_calidad.id}
+            job_parameters:
+              fase: tras_initial
+        - task_key: e3_validacion_inicial
+          depends_on:
+            - task_key: e2_calidad_inicial
+          run_job_task:
+            job_id: ${resources.jobs.ts_validacion.id}
+            job_parameters:
+              fase: tras_initial
+        - task_key: e4_ingesta_incremental
+          depends_on:
+            - task_key: e3_validacion_inicial
+          run_job_task:
+            job_id: ${resources.jobs.ts_ingesta_incremental.id}
+        - task_key: e5_calidad_final
+          depends_on:
+            - task_key: e4_ingesta_incremental
+          run_job_task:
+            job_id: ${resources.jobs.ts_calidad.id}
+            job_parameters:
+              fase: tras_incremental
+        - task_key: e6_perfilamiento
+          depends_on:
+            - task_key: e5_calidad_final
+          run_job_task:
+            job_id: ${resources.jobs.ts_perfilamiento.id}
+        - task_key: e7_modelado
+          depends_on:
+            - task_key: e6_perfilamiento
+          run_job_task:
+            job_id: ${resources.jobs.ts_modelado.id}
+        - task_key: e8_jerarquia
+          depends_on:
+            - task_key: e7_modelado
+          run_job_task:
+            job_id: ${resources.jobs.ts_jerarquia.id}
+        - task_key: e9_regimen_mlops
+          depends_on:
+            - task_key: e7_modelado
+          run_job_task:
+            job_id: ${resources.jobs.ts_regimen_mlops.id}
+        - task_key: e10_validacion_final
+          depends_on:
+            - task_key: e5_calidad_final
+            - task_key: e8_jerarquia
+            - task_key: e9_regimen_mlops
+          run_job_task:
+            job_id: ${resources.jobs.ts_validacion.id}
+            job_parameters:
+              fase: tras_incremental

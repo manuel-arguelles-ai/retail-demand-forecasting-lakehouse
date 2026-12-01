@@ -1,0 +1,25 @@
+# Contrato de datos · silver.sales  (subconjunto del estándar Open Data Contract Standard, ODCS v3)
+apiVersion: v3.0.0
+kind: DataContract
+id: retail.silver.sales
+version: 1.0.0
+status: active
+name: Ventas diarias limpias
+description: Una fila por día, tienda y producto en que la tienda estuvo abierta y el producto lanzado. Los días sin fila NO son ceros (tienda cerrada o producto no lanzado). Lo que no cumple las reglas de limpieza va a silver.sales_quarantine con su motivo.
+owner: Ingeniería de datos
+consumers: [gold.fact_demand_daily, notebooks/04_modelado]
+sla:
+  frecuencia: lote incremental diario
+  latencia_maxima_horas: 24
+  completitud: "las filas inválidas quedan en cuarentena con su motivo; los datos tardíos se absorben por MERGE"
+table: silver.sales
+primary_key: [sale_date, store_id, sku_id]
+enforce_delta_constraints: true   # el motor de Delta rechaza escrituras que violen NOT NULL y CHECK
+columns:
+  - {name: sale_date, type: date, required: true}
+  - {name: store_id, type: string, required: true, references: silver.stores.store_id}
+  - {name: sku_id, type: string, required: true, references: silver.products.sku_id}
+  - {name: units, type: int, required: true, min: 0, max: 1000, description: "unidades vendidas; nunca negativas (las devoluciones no son ventas)"}
+  - {name: price, type: double, required: true, min: 0.5, max: 100, description: "precio unitario pagado"}
+  - {name: promo_flag, type: int, required: true, allowed: [0, 1]}
+rules: []   # un atípico (p. ej. 558 unidades) es un dato válido que debe detectar el modelo, no rechazar el contrato

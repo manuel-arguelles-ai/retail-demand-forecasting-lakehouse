@@ -1,0 +1,19 @@
+# Contrato de datos · silver.stores  (subconjunto de ODCS v3)
+apiVersion: v3.0.0
+kind: DataContract
+id: retail.silver.stores
+version: 1.0.0
+status: active
+name: Maestro de tiendas
+description: Una fila por tienda, con su región (nivel de la jerarquía geográfica).
+owner: Ingeniería de datos
+consumers: [silver.sales, gold.fact_demand_daily]
+sla: {frecuencia: bajo demanda, latencia_maxima_horas: 168, completitud: "toda tienda con ventas existe aquí"}
+table: silver.stores
+primary_key: [store_id]
+enforce_delta_constraints: true
+columns:
+  - {name: store_id, type: string, required: true}
+  - {name: region, type: string, required: true, allowed: [Norte, Centro, Sur]}
+  - {name: escala, type: double, required: true, min: 0.1, max: 5}
+rules: []

@@ -1,0 +1,38 @@
+# EJEMPLO, NO EJECUTADO: equivalente en Azure DevOps del CI de GitHub Actions. No se probó en una organización real de Azure DevOps.
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: databricks-tsdemand   # DATABRICKS_HOST, DATABRICKS_CLIENT_ID, DATABRICKS_CLIENT_SECRET (grupo de variables con secretos)
+
+stages:
+  - stage: Verificar
+    jobs:
+      - job: pruebas
+        steps:
+          - task: UsePythonVersion@0
+            inputs: {versionSpec: "3.12"}
+          - script: pip install numpy pandas pytest pyyaml scipy statsmodels pyarrow && pytest -q
+            displayName: Pruebas offline
+  - stage: Desplegar
+    dependsOn: Verificar
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: bundle
+        steps:
+          - script: curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+            displayName: Instalar Databricks CLI
+          - script: |
+              databricks bundle validate -t prod
+              databricks bundle deploy -t prod
+              databricks bundle run -t prod ts_orchestrator
+            displayName: Desplegar y ejecutar
+            env:
+              DATABRICKS_HOST: $(DATABRICKS_HOST)
+              DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
+              DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
+              DATABRICKS_BUNDLE_ENGINE: direct

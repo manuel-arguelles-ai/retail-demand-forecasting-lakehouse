@@ -1,0 +1,271 @@
+{
+  "origenes": [
+    "2025-06-11",
+    "2025-06-25",
+    "2025-07-09",
+    "2025-07-23",
+    "2025-08-06",
+    "2025-08-20",
+    "2025-09-03",
+    "2025-09-24",
+    "2025-10-08",
+    "2025-10-22",
+    "2025-11-05",
+    "2025-11-19",
+    "2025-12-03"
+  ],
+  "ganancia_pct": {
+    "m91": 59.62,
+    "m28": 22.59,
+    "z28": 8.63,
+    "mismo_dow": 2.13,
+    "dow": 1.05,
+    "doy_sin": 0.95,
+    "sd28": 0.95,
+    "promo": 0.72,
+    "anual": 0.63,
+    "store": 0.45,
+    "cat": 0.42,
+    "doy_cos": 0.41,
+    "m7": 0.41,
+    "edad": 0.32,
+    "feriado": 0.2,
+    "h": 0.16,
+    "tendencia": 0.14,
+    "promo28": 0.08,
+    "recencia": 0.07,
+    "reg": 0.05,
+    "ultima": 0.04
+  },
+  "shap_medio_abs": {
+    "m91": 0.8885,
+    "m28": 0.1689,
+    "z28": 0.1424,
+    "dow": 0.09,
+    "doy_sin": 0.0614,
+    "edad": 0.0462,
+    "sd28": 0.0391,
+    "mismo_dow": 0.0323,
+    "cat": 0.0263,
+    "store": 0.0252,
+    "anual": 0.0242,
+    "promo": 0.0233,
+    "doy_cos": 0.022,
+    "m7": 0.0142,
+    "reg": 0.0104,
+    "promo28": 0.01,
+    "feriado": 0.0093,
+    "tendencia": 0.0081,
+    "h": 0.0062,
+    "ultima": 0.0027,
+    "recencia": 0.0026
+  },
+  "ablacion": [
+    {
+      "grupo": "ciclo de vida del producto",
+      "horizonte": "h1",
+      "d_mase": 0.008,
+      "ee_mase": 0.0064,
+      "d_wape": 0.0055
+    },
+    {
+      "grupo": "ciclo de vida del producto",
+      "horizonte": "h28",
+      "d_mase": 0.0094,
+      "ee_mase": 0.0058,
+      "d_wape": 0.0061
+    },
+    {
+      "grupo": "ciclo de vida del producto",
+      "horizonte": "h7",
+      "d_mase": 0.0093,
+      "ee_mase": 0.0059,
+      "d_wape": 0.0055
+    },
+    {
+      "grupo": "estacionalidad anual",
+      "horizonte": "h1",
+      "d_mase": 0.0044,
+      "ee_mase": 0.0019,
+      "d_wape": 0.0015
+    },
+    {
+      "grupo": "estacionalidad anual",
+      "horizonte": "h28",
+      "d_mase": 0.01,
+      "ee_mase": 0.0014,
+      "d_wape": 0.005
+    },
+    {
+      "grupo": "estacionalidad anual",
+      "horizonte": "h7",
+      "d_mase": 0.0047,
+      "ee_mase": 0.0014,
+      "d_wape": 0.0021
+    },
+    {
+      "grupo": "estacionalidad semanal",
+      "horizonte": "h1",
+      "d_mase": -0.0014,
+      "ee_mase": 0.0013,
+      "d_wape": -0.0003
+    },
+    {
+      "grupo": "estacionalidad semanal",
+      "horizonte": "h28",
+      "d_mase": 0.0228,
+      "ee_mase": 0.0026,
+      "d_wape": 0.014
+    },
+    {
+      "grupo": "estacionalidad semanal",
+      "horizonte": "h7",
+      "d_mase": -0.0019,
+      "ee_mase": 0.0008,
+      "d_wape": -0.0007
+    },
+    {
+      "grupo": "feriados",
+      "horizonte": "h1",
+      "d_mase": -0.0009,
+      "ee_mase": 0.0015,
+      "d_wape": -0.0003
+    },
+    {
+      "grupo": "feriados",
+      "horizonte": "h28",
+      "d_mase": 0.001,
+      "ee_mase": 0.001,
+      "d_wape": 0.0006
+    },
+    {
+      "grupo": "feriados",
+      "horizonte": "h7",
+      "d_mase": 0.0019,
+      "ee_mase": 0.0022,
+      "d_wape": 0.0009
+    },
+    {
+      "grupo": "identidad (tienda, categoría, región)",
+      "horizonte": "h1",
+      "d_mase": 0.0031,
+      "ee_mase": 0.0026,
+      "d_wape": 0.0022
+    },
+    {
+      "grupo": "identidad (tienda, categoría, región)",
+      "horizonte": "h28",
+      "d_mase": 0.0046,
+      "ee_mase": 0.0027,
+      "d_wape": 0.0019
+    },
+    {
+      "grupo": "identidad (tienda, categoría, región)",
+      "horizonte": "h7",
+      "d_mase": 0.0051,
+      "ee_mase": 0.003,
+      "d_wape": 0.0023
+    },
+    {
+      "grupo": "intermitencia y variabilidad",
+      "horizonte": "h1",
+      "d_mase": 0.0002,
+      "ee_mase": 0.0013,
+      "d_wape": 0.0003
+    },
+    {
+      "grupo": "intermitencia y variabilidad",
+      "horizonte": "h28",
+      "d_mase": 0.0005,
+      "ee_mase": 0.0008,
+      "d_wape": 0.0003
+    },
+    {
+      "grupo": "intermitencia y variabilidad",
+      "horizonte": "h7",
+      "d_mase": 0.0006,
+      "ee_mase": 0.0008,
+      "d_wape": 0.0001
+    },
+    {
+      "grupo": "nivel reciente",
+      "horizonte": "h1",
+      "d_mase": 0.0263,
+      "ee_mase": 0.0045,
+      "d_wape": 0.0115
+    },
+    {
+      "grupo": "nivel reciente",
+      "horizonte": "h28",
+      "d_mase": 0.0268,
+      "ee_mase": 0.0038,
+      "d_wape": 0.0112
+    },
+    {
+      "grupo": "nivel reciente",
+      "horizonte": "h7",
+      "d_mase": 0.0307,
+      "ee_mase": 0.0041,
+      "d_wape": 0.013
+    },
+    {
+      "grupo": "promociones",
+      "horizonte": "h1",
+      "d_mase": 0.0163,
+      "ee_mase": 0.0016,
+      "d_wape": 0.0099
+    },
+    {
+      "grupo": "promociones",
+      "horizonte": "h28",
+      "d_mase": 0.0148,
+      "ee_mase": 0.0013,
+      "d_wape": 0.0089
+    },
+    {
+      "grupo": "promociones",
+      "horizonte": "h7",
+      "d_mase": 0.0149,
+      "ee_mase": 0.0016,
+      "d_wape": 0.0085
+    }
+  ],
+  "grupos": {
+    "nivel reciente": [
+      "m7",
+      "m28",
+      "m91",
+      "ultima",
+      "tendencia"
+    ],
+    "intermitencia y variabilidad": [
+      "sd28",
+      "z28",
+      "recencia"
+    ],
+    "estacionalidad semanal": [
+      "mismo_dow",
+      "dow"
+    ],
+    "estacionalidad anual": [
+      "anual",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "feriados": [
+      "feriado"
+    ],
+    "promociones": [
+      "promo",
+      "promo28"
+    ],
+    "identidad (tienda, categoría, región)": [
+      "store",
+      "cat",
+      "reg"
+    ],
+    "ciclo de vida del producto": [
+      "edad"
+    ]
+  }
+}

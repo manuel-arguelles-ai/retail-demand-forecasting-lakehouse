@@ -1,0 +1,53 @@
+{
+  "clasificacion_series": {
+    "erratica": 153,
+    "grumos": 145,
+    "intermitente": 119,
+    "suave": 303
+  },
+  "lote_incremental": {
+    "cuarentena": {
+      "tienda_desconocida": 114,
+      "unidades_negativas": 114,
+      "unidades_nulas": 170
+    },
+    "duplicados_exactos": 229,
+    "filas_crudas": 57606,
+    "merge_actualizadas": 3311,
+    "merge_insertadas": 53668,
+    "segunda_pasada_actualizadas": 0,
+    "segunda_pasada_insertadas": 0
+  },
+  "lote_inicial": {
+    "cuarentena": {
+      "tienda_desconocida": 1325,
+      "unidades_negativas": 1322,
+      "unidades_nulas": 1979
+    },
+    "duplicados_exactos": 2651,
+    "filas_crudas": 665484,
+    "silver": 658207,
+    "unidades": 6113951
+  },
+  "silver_final": {
+    "fecha_max": "2025-12-31",
+    "fecha_min": "2023-01-01",
+    "filas": 711875,
+    "prop_ceros": 0.251593,
+    "series": 720,
+    "unidades": 6531528
+  },
+  "unidades_por_categoria": {
+    "Bebidas": 839871,
+    "Cuidado personal": 846483,
+    "Limpieza": 957078,
+    "Lácteos": 1148347,
+    "Panadería": 1363335,
+    "Snacks": 1376414
+  },
+  "unidades_por_region": {
+    "Centro": 2293483,
+    "Norte": 2096077,
+    "Sur": 2141968
+  }
+}

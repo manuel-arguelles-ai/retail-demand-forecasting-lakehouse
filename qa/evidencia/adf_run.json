@@ -1,0 +1,14 @@
+{
+  "pipeline": "pl_tsdemand_ingest",
+  "factory": "adf-tsdemand-cus-001",
+  "estado": "Succeeded",
+  "inicio": "2026-12-01T18:46:05.208878+00:00",
+  "fin": "2026-12-01T20:28:45.072089+00:00",
+  "duracion_s": 6159.9,
+  "actividades": {
+    "copiar (archivos copiados)": 5,
+    "copiar_archivos (ForEach)": "Succeeded",
+    "ejecutar_job_databricks (job orquestador)": "Succeeded"
+  },
+  "job_orquestador_run_id": 69335970393296
+}

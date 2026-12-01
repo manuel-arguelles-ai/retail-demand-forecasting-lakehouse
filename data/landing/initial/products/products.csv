@@ -1,0 +1,61 @@
+sku_id,categoria,perfil,tasa_base,tendencia_anual,amp_anual,lanzamiento
+P001,Lácteos,suave,17.058,0.098,0.117,2023-01-01
+P002,Lácteos,suave,8.467,0.015,0.172,2025-08-07
+P003,Lácteos,intermitente,0.234,-0.023,0.337,2024-04-08
+P004,Lácteos,erratica,6.471,0.057,0.115,2023-01-01
+P005,Lácteos,grumos,0.504,0.063,0.181,2024-08-05
+P006,Lácteos,suave,14.18,0.057,0.222,2023-01-01
+P007,Lácteos,suave,11.673,0.008,0.28,2023-01-01
+P008,Lácteos,suave,9.137,-0.008,0.333,2023-01-01
+P009,Lácteos,erratica,11.191,-0.017,0.106,2023-01-01
+P010,Lácteos,grumos,0.463,0.039,0.308,2023-01-01
+P011,Panadería,suave,17.309,0.12,0.265,2023-01-01
+P012,Panadería,suave,9.912,0.13,0.103,2023-01-01
+P013,Panadería,suave,15.315,0.064,0.059,2023-01-01
+P014,Panadería,intermitente,0.448,0.052,0.279,2023-01-01
+P015,Panadería,intermitente,0.584,0.075,0.268,2023-01-01
+P016,Panadería,grumos,0.218,0.105,0.34,2023-01-01
+P017,Panadería,suave,17.942,-0.027,0.318,2023-01-01
+P018,Panadería,suave,8.419,0.059,0.278,2023-01-01
+P019,Panadería,erratica,8.49,0.092,0.241,2023-01-01
+P020,Panadería,erratica,9.759,0.069,0.142,2024-09-22
+P021,Bebidas,suave,10.606,0.01,0.153,2023-01-01
+P022,Bebidas,suave,12.169,-0.025,0.056,2023-01-01
+P023,Bebidas,grumos,0.441,0.029,0.083,2023-01-01
+P024,Bebidas,erratica,8.534,-0.003,0.065,2023-01-01
+P025,Bebidas,grumos,0.485,0.143,0.164,2023-01-01
+P026,Bebidas,grumos,0.78,0.05,0.228,2023-01-01
+P027,Bebidas,erratica,4.246,0.026,0.203,2023-01-01
+P028,Bebidas,intermitente,0.257,0.108,0.095,2023-01-01
+P029,Bebidas,grumos,0.698,0.06,0.166,2023-01-01
+P030,Bebidas,suave,13.132,-0.041,0.08,2023-01-01
+P031,Limpieza,grumos,0.524,0.051,0.207,2023-01-01
+P032,Limpieza,suave,15.373,0.088,0.245,2023-01-01
+P033,Limpieza,intermitente,0.419,0.146,0.305,2023-01-01
+P034,Limpieza,erratica,8.671,0.079,0.107,2023-01-01
+P035,Limpieza,erratica,10.735,-0.035,0.157,2023-01-01
+P036,Limpieza,erratica,4.9,0.086,0.191,2023-01-01
+P037,Limpieza,suave,7.571,-0.031,0.055,2023-01-01
+P038,Limpieza,erratica,10.382,0.038,0.233,2023-01-01
+P039,Limpieza,intermitente,0.42,-0.029,0.08,2023-01-01
+P040,Limpieza,intermitente,0.466,0.148,0.109,2023-01-01
+P041,Snacks,suave,16.699,0.133,0.183,2023-01-01
+P042,Snacks,suave,11.571,0.115,0.253,2023-01-01
+P043,Snacks,erratica,4.069,0.098,0.202,2025-04-17
+P044,Snacks,suave,9.623,-0.041,0.222,2023-01-01
+P045,Snacks,suave,8.257,0.089,0.234,2024-11-25
+P046,Snacks,suave,6.51,0.15,0.107,2023-01-01
+P047,Snacks,grumos,0.489,0.034,0.098,2023-01-01
+P048,Snacks,intermitente,0.586,0.144,0.309,2023-01-01
+P049,Snacks,suave,16.473,0.144,0.206,2023-01-01
+P050,Snacks,suave,12.565,0.147,0.055,2023-01-01
+P051,Cuidado personal,suave,6.43,0.135,0.157,2023-01-01
+P052,Cuidado personal,suave,17.875,0.102,0.166,2023-01-01
+P053,Cuidado personal,suave,13.182,0.041,0.342,2023-01-01
+P054,Cuidado personal,intermitente,0.444,0.015,0.335,2024-11-08
+P055,Cuidado personal,grumos,0.437,0.069,0.319,2023-01-01
+P056,Cuidado personal,erratica,4.286,0.091,0.211,2023-01-01
+P057,Cuidado personal,intermitente,0.354,0.094,0.282,2023-01-01
+P058,Cuidado personal,intermitente,0.34,-0.034,0.267,2023-01-01
+P059,Cuidado personal,suave,14.184,0.096,0.294,2024-09-29
+P060,Cuidado personal,intermitente,0.437,0.073,0.284,2023-01-01

@@ -1,0 +1,4 @@
+tabla,modo,momento,insertadas,actualizadas,filas_tabla
+silver.sales,incremental,2026-12-01 18:53:53.698000+00:00,53668,3311,711875
+silver.sales,incremental,2026-12-01 18:54:15.314000+00:00,0,0,711875
+silver.sales,initial,2026-12-01 18:49:25.634000+00:00,658207,0,658207

@@ -1,0 +1,108 @@
+Validación contra el oráculo independiente (qa/oraculo.py): 34 de 34 comprobaciones
+
+== tras_incremental (25) ==
+[OK] 2.ª pasada del mismo lote · actualizadas
+      esperado: 0
+      obtenido: 0
+[OK] 2.ª pasada del mismo lote · insertadas
+      esperado: 0
+      obtenido: 0
+[OK] F1 de anomalías en demanda suave
+      esperado: >= 0.8
+      obtenido: 0.925
+[OK] MERGE incremental · actualizadas (correcciones)
+      esperado: 3311
+      obtenido: 3311
+[OK] MERGE incremental · insertadas (datos tardíos y nuevos)
+      esperado: 53668
+      obtenido: 53668
+[OK] cambio de régimen (tienda) · precisión
+      esperado: >= 0.75
+      obtenido: 1.0
+[OK] cambio de régimen (tienda) · recall
+      esperado: >= 0.75
+      obtenido: 1.0
+[OK] clasificación ADI/CV² de las series
+      esperado: {'erratica': 153, 'grumos': 145, 'intermitente': 119, 'suave': 303}
+      obtenido: {'suave': 303, 'intermitente': 119, 'erratica': 153, 'grumos': 145}
+[OK] cobertura de [p10, p90] · h=1 (nominal 0.8 ± 0.05)
+      esperado: 0.8
+      obtenido: 0.827
+[OK] cobertura de [p10, p90] · h=28 (nominal 0.8 ± 0.05)
+      esperado: 0.8
+      obtenido: 0.819
+[OK] cobertura de [p10, p90] · h=7 (nominal 0.8 ± 0.05)
+      esperado: 0.8
+      obtenido: 0.823
+[OK] coherencia de MinT (dif. máx. total vs suma de tiendas)
+      esperado: 0.0
+      obtenido: 1.4551915228366852e-11
+[OK] fecha máxima
+      esperado: 2025-12-31
+      obtenido: 2025-12-31
+[OK] global mejora a ETS · h=1 (IC95 de la diferencia de MASE < 0.0)
+      esperado: < 0.0
+      obtenido: [-0.077, -0.057]
+[OK] global mejora a ETS · h=28 (IC95 de la diferencia de MASE < 0.0)
+      esperado: < 0.0
+      obtenido: [-0.091, -0.077]
+[OK] global mejora a ETS · h=7 (IC95 de la diferencia de MASE < 0.0)
+      esperado: < 0.0
+      obtenido: [-0.078, -0.064]
+[OK] la regla de reentrenamiento se dispara solo en la región afectada
+      esperado: ['Sur']
+      obtenido: ['Sur']
+[OK] modelo registrado en Unity Catalog con alias champion
+      esperado: existe
+      obtenido: versión 2
+[OK] prop. de ceros (silver final)
+      esperado: 0.251593
+      obtenido: 0.251593
+[OK] series
+      esperado: 720
+      obtenido: 720
+[OK] silver.sales filas (final)
+      esperado: 711875
+      obtenido: 711875
+[OK] silver.sales unidades (final)
+      esperado: 6531528
+      obtenido: 6531528
+[OK] unidades por categoría
+      esperado: {'Bebidas': 839871, 'Cuidado personal': 846483, 'Limpieza': 957078, 'Lácteos': 1148347, 'Panadería': 1363335, 'Snacks': 1376414}
+      obtenido: {'Snacks': 1376414, 'Panadería': 1363335, 'Lácteos': 1148347, 'Limpieza': 957078, 'Cuidado personal': 846483, 'Bebidas': 839871}
+[OK] unidades por región
+      esperado: {'Centro': 2293483, 'Norte': 2096077, 'Sur': 2141968}
+      obtenido: {'Sur': 2141968, 'Centro': 2293483, 'Norte': 2096077}
+[OK] …y dentro de los 30 días del quiebre
+      esperado: <= 30
+      obtenido: 9
+
+== tras_initial (9) ==
+[OK] Delta rechaza unidades negativas por constraint
+      esperado: rechazada por constraint
+      obtenido: rechazada por constraint
+[OK] cuarentena inicial · tienda_desconocida
+      esperado: 1325
+      obtenido: 1325
+[OK] cuarentena inicial · unidades_negativas
+      esperado: 1322
+      obtenido: 1322
+[OK] cuarentena inicial · unidades_nulas
+      esperado: 1979
+      obtenido: 1979
+[OK] duplicados exactos del lote inicial
+      esperado: 2651
+      obtenido: 2651
+[OK] entrada = silver + cuarentena + duplicados
+      esperado: 665484
+      obtenido: 665484
+[OK] la fila inválida no dejó rastro
+      esperado: 0
+      obtenido: 0
+[OK] silver.sales filas (lote inicial)
+      esperado: 658207
+      obtenido: 658207
+[OK] silver.sales unidades (lote inicial)
+      esperado: 6113951
+      obtenido: 6113951
+

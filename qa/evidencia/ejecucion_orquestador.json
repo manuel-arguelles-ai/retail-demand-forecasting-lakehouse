@@ -1,0 +1,78 @@
+{
+  "run_id": 69335970393296,
+  "job": "tsdemand-orchestrator",
+  "estado": "SUCCESS",
+  "duracion_s": 6093,
+  "tareas": [
+    {
+      "tarea": "e1_ingesta_inicial",
+      "estado": "SUCCESS",
+      "duracion_s": 184,
+      "run_hijo": 545181845117691,
+      "job_hijo": 264775556912308
+    },
+    {
+      "tarea": "e2_calidad_inicial",
+      "estado": "SUCCESS",
+      "duracion_s": 110,
+      "run_hijo": 540843002078294,
+      "job_hijo": 264708750524996
+    },
+    {
+      "tarea": "e3_validacion_inicial",
+      "estado": "SUCCESS",
+      "duracion_s": 57,
+      "run_hijo": 52639855677419,
+      "job_hijo": 693902824392281
+    },
+    {
+      "tarea": "e4_ingesta_incremental",
+      "estado": "SUCCESS",
+      "duracion_s": 122,
+      "run_hijo": 1480638241026,
+      "job_hijo": 196460970354062
+    },
+    {
+      "tarea": "e5_calidad_final",
+      "estado": "SUCCESS",
+      "duracion_s": 89,
+      "run_hijo": 434503010305554,
+      "job_hijo": 264708750524996
+    },
+    {
+      "tarea": "e6_perfilamiento",
+      "estado": "SUCCESS",
+      "duracion_s": 67,
+      "run_hijo": 193041242128415,
+      "job_hijo": 539478082526947
+    },
+    {
+      "tarea": "e7_modelado",
+      "estado": "SUCCESS",
+      "duracion_s": 4422,
+      "run_hijo": 199219309898880,
+      "job_hijo": 61381485611376
+    },
+    {
+      "tarea": "e8_jerarquia",
+      "estado": "SUCCESS",
+      "duracion_s": 971,
+      "run_hijo": 389243098206470,
+      "job_hijo": 88291971114020
+    },
+    {
+      "tarea": "e9_regimen_mlops",
+      "estado": "SUCCESS",
+      "duracion_s": 174,
+      "run_hijo": 430415999975949,
+      "job_hijo": 1092171044226560
+    },
+    {
+      "tarea": "e10_validacion_final",
+      "estado": "SUCCESS",
+      "duracion_s": 68,
+      "run_hijo": 559664935738836,
+      "job_hijo": 693902824392281
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+nivel,grupos,positivos,tp,fp,fn,precision,recall,cambio_relativo_medio,cusum_detectados,cusum_retraso_semanas
+tienda,12,4,4,0,0,1.0,1.0,-0.2624171176551975,4,2.0
+tienda_categoria,72,24,21,1,3,0.9545454545454546,0.875,-0.2483629877543486,24,4.208333333333333

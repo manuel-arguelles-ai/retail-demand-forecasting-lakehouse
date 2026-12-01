@@ -1,0 +1,2 @@
+acf_lag1,acf_lag14,acf_lag7,adf_p,adf_p_diff1,conclusion,dias,fuerza_estacional,fuerza_tendencia,kpss_p,kpss_p_diff1,prop_ceros_panel
+0.7293801617502051,0.8913841665743292,0.9107896351199708,0.2681488208168595,1.207568204896474e-10,no estacionaria (tendencia / raíz unitaria),1096,0.8544020224932504,0.8746050895027309,0.01,0.1,0.2515933274802458

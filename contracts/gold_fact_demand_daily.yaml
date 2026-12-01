@@ -1,0 +1,29 @@
+# Contrato de datos · gold.fact_demand_daily  (subconjunto de ODCS v3)
+apiVersion: v3.0.0
+kind: DataContract
+id: retail.gold.fact_demand_daily
+version: 1.0.0
+status: active
+name: Hecho de demanda diaria
+description: Silver enriquecido con jerarquías y calendario; es la tabla de la que se alimentan el perfilamiento, el modelado y el monitoreo.
+owner: Ingeniería de datos
+consumers: [notebooks/03_perfilamiento, notebooks/04_modelado, notebooks/07_mlops]
+sla: {frecuencia: tras cada lote, latencia_maxima_horas: 24, completitud: "una fila por cada fila de silver.sales"}
+table: gold.fact_demand_daily
+primary_key: [sale_date, store_id, sku_id]
+enforce_delta_constraints: false
+columns:
+  - {name: sale_date, type: date, required: true}
+  - {name: store_id, type: string, required: true, references: silver.stores.store_id}
+  - {name: sku_id, type: string, required: true, references: silver.products.sku_id}
+  - {name: region, type: string, required: true, allowed: [Norte, Centro, Sur]}
+  - {name: categoria, type: string, required: true, allowed: [Lácteos, Panadería, Bebidas, Limpieza, Snacks, Cuidado personal]}
+  - {name: units, type: int, required: true, min: 0, max: 1000}
+  - {name: promo_flag, type: int, required: true, allowed: [0, 1]}
+  - {name: dow, type: int, required: true, min: 0, max: 6, description: "día de la semana, lunes = 0"}
+  - {name: es_feriado, type: boolean, required: true}
+  - {name: dias_desde_lanzamiento, type: int, required: true, min: 0}
+rules:
+  - name: ninguna_venta_antes_del_lanzamiento
+    sql: "dias_desde_lanzamiento >= 0"
+    pandas: "dias_desde_lanzamiento >= 0"

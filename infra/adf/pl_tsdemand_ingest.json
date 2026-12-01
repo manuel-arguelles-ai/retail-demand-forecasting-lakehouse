@@ -1,0 +1,102 @@
+{
+  "description": "Copia los archivos del sistema fuente (HTTP) al landing en ADLS Gen2 y dispara el job de Databricks (medallion + series de tiempo).",
+  "parameters": {
+    "archivos": {
+      "type": "array",
+      "defaultValue": [
+        "incremental/sales/sales_incremental.csv",
+        "initial/holidays/holidays.csv",
+        "initial/products/products.csv",
+        "initial/sales/sales_initial.csv",
+        "initial/stores/stores.csv"
+      ]
+    },
+    "job_id": {
+      "type": "string",
+      "defaultValue": "0"
+    }
+  },
+  "activities": [
+    {
+      "name": "copiar_archivos",
+      "type": "ForEach",
+      "typeProperties": {
+        "items": {
+          "value": "@pipeline().parameters.archivos",
+          "type": "Expression"
+        },
+        "isSequential": false,
+        "batchCount": 8,
+        "activities": [
+          {
+            "name": "copiar",
+            "type": "Copy",
+            "inputs": [
+              {
+                "referenceName": "ds_http_binary",
+                "type": "DatasetReference",
+                "parameters": {
+                  "rel": "@item()"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_adls_binary",
+                "type": "DatasetReference",
+                "parameters": {
+                  "rel": "@item()"
+                }
+              }
+            ],
+            "typeProperties": {
+              "source": {
+                "type": "BinarySource",
+                "storeSettings": {
+                  "type": "HttpReadSettings",
+                  "requestMethod": "GET"
+                }
+              },
+              "sink": {
+                "type": "BinarySink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                }
+              }
+            },
+            "policy": {
+              "retry": 2,
+              "retryIntervalInSeconds": 15,
+              "timeout": "0.00:10:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ejecutar_job_databricks",
+      "type": "DatabricksJob",
+      "dependsOn": [
+        {
+          "activity": "copiar_archivos",
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "linkedServiceName": {
+        "referenceName": "ls_databricks",
+        "type": "LinkedServiceReference"
+      },
+      "typeProperties": {
+        "jobId": {
+          "value": "@pipeline().parameters.job_id",
+          "type": "Expression"
+        }
+      },
+      "policy": {
+        "timeout": "0.02:00:00"
+      }
+    }
+  ]
+}

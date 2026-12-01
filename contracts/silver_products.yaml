@@ -1,0 +1,19 @@
+# Contrato de datos · silver.products  (subconjunto de ODCS v3)
+apiVersion: v3.0.0
+kind: DataContract
+id: retail.silver.products
+version: 1.0.0
+status: active
+name: Maestro de productos
+description: Una fila por producto, con su categoría (nivel de la jerarquía de producto) y la fecha de lanzamiento (para identificar arranques en frío).
+owner: Ingeniería de datos
+consumers: [silver.sales, gold.fact_demand_daily]
+sla: {frecuencia: bajo demanda, latencia_maxima_horas: 168, completitud: "todo producto con ventas existe aquí"}
+table: silver.products
+primary_key: [sku_id]
+enforce_delta_constraints: true
+columns:
+  - {name: sku_id, type: string, required: true}
+  - {name: categoria, type: string, required: true, allowed: [Lácteos, Panadería, Bebidas, Limpieza, Snacks, Cuidado personal]}
+  - {name: lanzamiento, type: date, required: true}
+rules: []

@@ -1,0 +1,56 @@
+# Parámetros del proyecto: única fuente de valores numéricos y de nombres. Los notebooks la leen (src/tslib/config.py) y los widgets / variables
+# del bundle pueden sobrescribir cualquier clave (formato `seccion.clave=valor`). No se fijan constantes de modelado dentro del código.
+backtest:
+  n_origenes: 26            # orígenes móviles semanales
+  paso_dias: 7              # separación entre orígenes
+  horizonte: 28             # días pronosticados desde cada origen
+  horizontes_reporte: [1, 7, 28]
+  fin_datos: "2025-12-31"   # el último origen deja horizonte completo
+  escala_estacional: 7      # periodo de la escala de MASE y del ingenuo estacional
+  bootstrap_remuestreos: 2000
+  semilla: 42
+modelo_global:
+  n_estimators: 250
+  learning_rate: 0.06
+  num_leaves: 63
+  min_child_samples: 60
+  tweedie_variance_power: 1.3
+  semilla: 42
+probabilistico:
+  cuantiles: [0.1, 0.5, 0.9]
+  nivel_nominal: 0.8        # cobertura nominal del intervalo [p10, p90]
+  min_origenes_calibracion: 4
+  tolerancia_cobertura: 0.05
+perfil:
+  adi_corte: 1.32           # Syntetos-Boylan
+  cv2_corte: 0.49
+  periodo_stl: 7
+  nlags_acf: 35
+jerarquia:
+  origenes_evaluados: 6     # la reconciliación se evalúa en un subconjunto de orígenes (1.072 modelos por origen)
+  residuos_dias: 91         # ventana de residuos para la covarianza MinT
+prophet:
+  niveles: [total, region, categoria]
+anomalias:
+  semanas_referencia: 8
+  calibracion_hasta: "2025-01-01"   # el umbral por clase se elige con datos anteriores; se evalúa en 2025
+  umbrales_candidatos: [3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 50]
+regimen:
+  penalizacion: 25
+  umbral_cambio: 0.15
+  desde_semana: 100
+  tolerancia_semanas: 2
+  cusum_k: 0.5
+  cusum_h: 10
+  cusum_semanas_referencia: 26
+monitoreo:
+  ref_origenes: 6
+  factor_error: 1.15
+  psi_umbral: 0.25
+  consecutivos: 2
+  ventana_origenes: 4
+validacion:                 # condiciones que hacen fallar el job
+  mejora_minima_global_vs_ets: 0.0      # la diferencia de MASE (global - ets) debe tener IC95 por debajo de este valor
+  f1_minimo_anomalias_suave: 0.8
+  recall_minimo_regimen: 0.75
+  precision_minima_regimen: 0.75
